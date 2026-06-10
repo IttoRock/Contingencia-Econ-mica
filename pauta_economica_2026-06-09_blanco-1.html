@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pauta Económica · Martes 9 de junio de 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --blanco:#FFFFFF;
+    --azul:#1D4ED8;          /* acento azul (5%) */
+    --azul-tinta:#16327A;
+    --azul-suave:#EFF4FF;
+    --gris:#6B7280;          /* gris (5%) */
+    --gris-texto:#374151;
+    --gris-linea:#E5E7EB;
+    --alza:#1F7A4D;
+    --baja:#B3372E;
+    font-size:16px;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{
+    background:var(--blanco);
+    color:#111827;
+    font-family:'Archivo',system-ui,sans-serif;
+    font-variation-settings:'wdth' 100;
+    line-height:1.45;
+  }
+
+  /* ===== Cabecera ===== */
+  header{border-bottom:2px solid var(--azul);background:var(--blanco)}
+  .masthead{
+    max-width:1180px;margin:0 auto;padding:1.4rem 1.2rem 1rem;
+    display:flex;flex-wrap:wrap;align-items:baseline;gap:.4rem 1.2rem;justify-content:space-between;
+  }
+  .masthead h1{
+    font-variation-settings:'wdth' 75,'wght' 800;
+    font-size:clamp(1.5rem,4vw,2.3rem);
+    letter-spacing:.01em;text-transform:uppercase;color:#111827;
+  }
+  .masthead h1 em{font-style:normal;color:var(--azul)}
+  .fecha{
+    font-family:'IBM Plex Mono',monospace;font-size:.8rem;color:var(--gris);
+    text-transform:uppercase;letter-spacing:.08em;
+  }
+  .cinta{
+    border-top:1px solid var(--gris-linea);
+    background:var(--blanco);color:var(--gris-texto);font-family:'IBM Plex Mono',monospace;
+    font-size:.74rem;letter-spacing:.04em;padding:.5rem 1.2rem;
+    display:flex;gap:2rem;overflow-x:auto;white-space:nowrap;
+  }
+  .cinta span b{color:var(--azul-tinta);font-weight:600}
+  .cinta .up{color:var(--alza)}.cinta .down{color:var(--baja)}
+
+  main{max-width:1180px;margin:0 auto;padding:1.6rem 1.2rem 3rem}
+
+  h2.seccion{
+    font-variation-settings:'wdth' 70,'wght' 750;
+    text-transform:uppercase;letter-spacing:.06em;font-size:.95rem;
+    display:flex;align-items:center;gap:.6rem;margin:2.2rem 0 1rem;color:#111827;
+  }
+  h2.seccion::before{content:"";width:2.2rem;height:.55rem;background:var(--azul)}
+  h2.seccion small{font-family:'IBM Plex Mono',monospace;font-weight:400;color:var(--gris);
+    text-transform:none;letter-spacing:0;font-size:.72rem}
+
+  /* ===== Contingencia ===== */
+  .noticias{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1rem}
+  .noticia{
+    background:var(--blanco);border:1px solid var(--gris-linea);border-top:3px solid var(--azul);
+    padding:1rem 1.1rem;display:flex;flex-direction:column;gap:.5rem;
+  }
+  .tag{
+    align-self:flex-start;font-family:'IBM Plex Mono',monospace;font-size:.66rem;
+    text-transform:uppercase;letter-spacing:.1em;color:var(--azul);
+    background:var(--azul-suave);padding:.18rem .5rem;
+  }
+  .noticia h3{font-size:1.02rem;font-variation-settings:'wght' 680;line-height:1.3;color:#111827}
+  .noticia p{font-size:.86rem;color:var(--gris-texto)}
+  .lectura{
+    padding-top:.6rem;border-top:1px dashed var(--gris-linea);
+    font-size:.82rem;color:var(--azul-tinta);
+  }
+  .lectura::before{
+    content:"Lectura";display:block;font-family:'IBM Plex Mono',monospace;
+    font-size:.62rem;text-transform:uppercase;letter-spacing:.12em;color:var(--azul);margin-bottom:.15rem;
+  }
+  .simple{
+    margin-top:auto;padding:.55rem .7rem;background:#F9FAFB;border-left:3px solid var(--gris);
+    font-size:.82rem;color:var(--gris-texto);
+  }
+  .simple::before{
+    content:"En simple";display:block;font-family:'IBM Plex Mono',monospace;
+    font-size:.62rem;text-transform:uppercase;letter-spacing:.12em;color:var(--gris);margin-bottom:.15rem;
+  }
+
+  /* ===== Indicadores ===== */
+  .tablero{display:grid;grid-template-columns:repeat(auto-fit,minmax(255px,1fr));gap:1rem}
+  .ind{
+    background:var(--blanco);border:1px solid var(--gris-linea);padding:1rem 1.1rem 1.1rem;
+    display:flex;flex-direction:column;gap:.4rem;
+  }
+  .ind .nombre{
+    display:flex;justify-content:space-between;align-items:baseline;gap:.5rem;
+    font-family:'IBM Plex Mono',monospace;font-size:.7rem;text-transform:uppercase;
+    letter-spacing:.09em;color:var(--gris);
+  }
+  .ind .valor{
+    font-family:'IBM Plex Mono',monospace;font-weight:600;color:var(--azul-tinta);
+    font-size:clamp(1.5rem,3.4vw,1.9rem);letter-spacing:-.01em;
+  }
+  .ind .valor small{font-size:.55em;font-weight:400;color:var(--gris)}
+  .chip{
+    display:inline-flex;align-items:center;gap:.3rem;align-self:flex-start;
+    font-family:'IBM Plex Mono',monospace;font-size:.74rem;font-weight:600;
+    padding:.14rem .5rem;border-radius:2px;
+  }
+  .chip.up{background:#F0FAF4;color:var(--alza)}
+  .chip.down{background:#FCF2F1;color:var(--baja)}
+  .chip.flat{background:#F3F4F6;color:var(--gris)}
+  .ind .detalle{font-size:.8rem;color:var(--gris-texto)}
+  .ind .lectura{font-size:.8rem}
+
+  /* ===== Variaciones (barras) ===== */
+  .barras{background:var(--blanco);border:1px solid var(--gris-linea);padding:1.2rem 1.3rem}
+  .fila-barra{display:grid;grid-template-columns:minmax(130px,200px) 1fr 90px;gap:.8rem;align-items:center;padding:.45rem 0;border-bottom:1px solid #F3F4F6}
+  .fila-barra:last-child{border-bottom:none}
+  .fila-barra .lbl{font-size:.82rem;font-variation-settings:'wght' 600}
+  .fila-barra .lbl small{display:block;font-family:'IBM Plex Mono',monospace;font-size:.62rem;color:var(--gris);font-weight:400}
+  .pista{position:relative;height:14px;background:linear-gradient(to right,transparent calc(50% - .5px),var(--gris-linea) calc(50% - .5px),var(--gris-linea) calc(50% + .5px),transparent calc(50% + .5px))}
+  .barra{position:absolute;top:2px;height:10px}
+  .barra.up{left:50%;background:var(--alza)}
+  .barra.down{right:50%;background:var(--baja)}
+  .fila-barra .num{font-family:'IBM Plex Mono',monospace;font-size:.8rem;font-weight:600;text-align:right}
+  .fila-barra .num.up{color:var(--alza)}.fila-barra .num.down{color:var(--baja)}
+
+  /* ===== Agenda / pie ===== */
+  .agenda{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1rem}
+  .agenda .item{background:var(--blanco);border:1px solid var(--gris-linea);border-left:4px solid var(--azul);padding:.85rem 1rem;font-size:.86rem;color:var(--gris-texto)}
+  .agenda .item b{display:block;font-variation-settings:'wght' 680;margin-bottom:.15rem;color:#111827}
+
+  footer{
+    max-width:1180px;margin:0 auto;padding:1.2rem;border-top:1px solid var(--gris-linea);
+    font-family:'IBM Plex Mono',monospace;font-size:.68rem;color:var(--gris);line-height:1.7;
+  }
+  @media (max-width:520px){
+    .fila-barra{grid-template-columns:1fr 70px;}
+    .fila-barra .pista{display:none}
+    .masthead{padding:1.1rem 1rem .8rem}
+    main{padding:1.2rem 1rem 2.4rem}
+  }
+  @media (prefers-reduced-motion:no-preference){
+    .barra{transform-origin:left center;animation:crecer .7s ease-out both}
+    .barra.down{transform-origin:right center}
+    @keyframes crecer{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="masthead">
+    <h1>Pauta Económica <em>del día</em></h1>
+    <div class="fecha">Martes 9 · junio · 2026 — Apertura de jornada</div>
+  </div>
+  <div class="cinta">
+    <span>USD/CLP <b>$916,50</b> <span class="down">▼ $6,50</span></span>
+    <span>COBRE LME <b>US$6,22/lb</b> <span class="up">▲ 0,4%</span></span>
+    <span>UF <b>$40.763,26</b></span>
+    <span>IPC 12M <b>3,9%</b> <span class="up">moderándose</span></span>
+    <span>TPM <b>4,50%</b></span>
+    <span>UTM JUN <b>$71.506</b></span>
+    <span>EUR/CLP <b>$1.060,12</b></span>
+    <span>IMACEC ABR <b>−1,2%</b> <span class="down">a/a</span></span>
+  </div>
+</header>
+
+<main>
+
+  <h2 class="seccion">Contingencia para iniciar el día <small>3 hechos que mueven la agenda</small></h2>
+  <div class="noticias">
+
+    <article class="noticia">
+      <span class="tag">Inflación · INE 08-jun</span>
+      <h3>IPC de mayo sorprende a la baja: +0,2% mensual</h3>
+      <p>Bajo el rango esperado por el mercado (0,3%–0,5%). La inflación a 12 meses se modera de 4,0% a 3,9% y el IPC sin volátiles cae a 3,2%, su menor nivel desde mediados de 2024. Acumulado 2026: 2,8%. Alzas lideradas por vivienda y servicios básicos (+0,7%) y transporte (+0,6%).</p>
+      <div class="lectura">Refuerza la convergencia a la meta del 3% y abre espacio para una TPM menos restrictiva. Las tasas swap en pesos ya cayeron tras el dato. Argumento útil en Hacienda para discutir costo de financiamiento y reajustes indexados.</div>
+      <div class="simple">Los precios subieron menos de lo que todos esperaban. Eso es buena noticia: la inflación se está calmando y aumenta la chance de que bajen las tasas de interés (créditos más baratos más adelante).</div>
+    </article>
+
+    <article class="noticia">
+      <span class="tag">Geopolítica · Tipo de cambio</span>
+      <h3>Irán e Israel rompen la tregua de abril; dólar volátil</h3>
+      <p>El primer intercambio de fuego desde la tregua disparó el dólar sobre $920 el lunes (peso chileno entre las divisas emergentes más depreciadas). Hoy, con una pausa momentánea de los ataques y el cobre al alza, la divisa retrocede $6,50 hasta $916,50, tras acumular +$28,35 en dos jornadas.</p>
+      <div class="lectura">Doble presión sobre el peso: riesgo geopolítico (petróleo, aversión al riesgo) y menor <em>carry</em> tras el IPC débil. El cobre récord actúa de contrapeso. Atención al traspaso de combustibles a inflación local.</div>
+      <div class="simple">Por el conflicto en Medio Oriente el dólar saltó dos días seguidos y hoy se devolvió un poco. Si el conflicto escala, sube el petróleo y eso encarece la bencina en Chile.</div>
+    </article>
+
+    <article class="noticia">
+      <span class="tag">Commodities · Fisco</span>
+      <h3>Cobre se mantiene en zona de máximos: US$6,22/lb en Londres</h3>
+      <p>El contado LME subió 0,4% y los futuros Comex cotizan en US$6,33/lb. El mercado global sigue estrecho: oferta limitada (incluida menor producción en Chile), recortes de fundiciones chinas y demanda ligada a IA, electrificación y transición energética.</p>
+      <div class="lectura">Términos de intercambio excepcionales: mayores ingresos fiscales estructurales y soporte al peso. Relevante para el debate de endeudamiento soberano y el marco fiscal 2026–2030 (límite prudente de deuda bruta: 45% del PIB).</div>
+      <div class="simple">El cobre, nuestro principal producto de exportación, está en precios históricos. Eso significa más plata para el Estado y un peso chileno más firme.</div>
+    </article>
+
+  </div>
+
+  <h2 class="seccion">Indicadores del día <small>BCCh · INE · 09-jun-2026</small></h2>
+  <div class="tablero">
+
+    <div class="ind">
+      <div class="nombre"><span>Dólar observado</span><span>BCCh</span></div>
+      <div class="valor">$918,91</div>
+      <span class="chip down">▼ intradía $916,50 (−$6,50)</span>
+      <p class="detalle">Mínimo del día $912,90; venía de +$28,35 en dos sesiones por tensión en Medio Oriente.</p>
+      <div class="lectura">Volatilidad geopolítica domina el corto plazo; el piso lo pone el cobre. Rango relevante de la semana: $912–$924.</div>
+      <div class="simple">El dólar anda nervioso por el conflicto en Medio Oriente: subió fuerte dos días y hoy bajó un poco. Sigue en torno a $915–$920.</div>
+    </div>
+
+    <div class="ind">
+      <div class="nombre"><span>Cobre (LME contado)</span><span>Cochilco</span></div>
+      <div class="valor">US$6,22 <small>/lb</small></div>
+      <span class="chip up">▲ +0,4% · futuros US$6,33</span>
+      <p class="detalle">Zona de máximos históricos; registro BCCh del día: US$6,12/lb.</p>
+      <div class="lectura">Cada centavo adicional sostenido mejora la recaudación de Codelco y la minería privada: holgura fiscal para la discusión presupuestaria.</div>
+      <div class="simple">El cobre está carísimo (en su mejor momento histórico). Mientras se mantenga así, entran más dólares al país y el fisco recauda más.</div>
+    </div>
+
+    <div class="ind">
+      <div class="nombre"><span>IPC · 12 meses</span><span>INE may-26</span></div>
+      <div class="valor">3,9%</div>
+      <span class="chip up">▼ desde 4,0% · mensual +0,2%</span>
+      <p class="detalle">Subyacente (sin volátiles): 3,2%. Acumulado año: 2,8%.</p>
+      <div class="lectura">Quiebra racha de dos meses al alza. La sorpresa bajista recalibra expectativas de recortes de TPM en el segundo semestre.</div>
+      <div class="simple">En el último año los precios subieron 3,9%, y la tendencia va a la baja. La inflación se acerca a la meta del Banco Central (3%).</div>
+    </div>
+
+    <div class="ind">
+      <div class="nombre"><span>TPM</span><span>BCCh</span></div>
+      <div class="valor">4,50%</div>
+      <span class="chip flat">— sin cambios</span>
+      <p class="detalle">Tasa real ex-ante ≈ 0,6 pp sobre la inflación a 12 meses.</p>
+      <div class="lectura">Con IPC subyacente en 3,2% y actividad débil, crece la probabilidad de recortes; las tasas swap cayeron contra la tendencia internacional.</div>
+      <div class="simple">Es la tasa de interés de referencia del Banco Central. Con la inflación calmándose, el mercado apuesta a que la bajarán, lo que abarataría los créditos.</div>
+    </div>
+
+    <div class="ind">
+      <div class="nombre"><span>UF</span><span>09-jun</span></div>
+      <div class="valor">$40.763,26</div>
+      <span class="chip flat">reajuste diario s/ IPC</span>
+      <p class="detalle">IVP: $41.871,14 · UTM junio: $71.506.</p>
+      <div class="lectura">Con IPC de mayo en 0,2%, el reajuste de la UF se modera en el ciclo jun–jul: alivio marginal en dividendos hipotecarios y contratos indexados.</div>
+      <div class="simple">La UF sube cada día según la inflación. Como la inflación viene baja, la UF subirá más lento: leve alivio para dividendos y arriendos en UF.</div>
+    </div>
+
+    <div class="ind">
+      <div class="nombre"><span>Imacec</span><span>INE/BCCh abr-26</span></div>
+      <div class="valor">−1,2% <small>a/a</small></div>
+      <span class="chip down">▼ actividad contractiva</span>
+      <p class="detalle">Sigue a registros débiles del primer trimestre (feb: −0,3% a/a).</p>
+      <div class="lectura">Economía sin tracción pese al cobre récord: argumento central para la agenda de reactivación e inversión en discusión legislativa.</div>
+      <div class="simple">Es el "termómetro" mensual de la economía: en abril produjimos menos que hace un año. La economía está frenada aunque el cobre esté en máximos.</div>
+    </div>
+
+    <div class="ind">
+      <div class="nombre"><span>Desempleo</span><span>INE feb–abr</span></div>
+      <div class="valor">9,11%</div>
+      <span class="chip down">▲ nivel elevado</span>
+      <p class="detalle">Empleo informal crece con fuerza en regiones mineras (Antofagasta: +11,3% a/a informal vs +1,1% formal).</p>
+      <div class="lectura">Brecha entre auge exportador y mercado laboral: foco para políticas de empleo formal y capacitación; sensible en distritos del norte.</div>
+      <div class="simple">Casi 1 de cada 10 personas que quiere trabajar no encuentra empleo, y mucho del empleo nuevo es informal (sin contrato ni cotizaciones).</div>
+    </div>
+
+    <div class="ind">
+      <div class="nombre"><span>Euro</span><span>BCCh</span></div>
+      <div class="valor">$1.060,12</div>
+      <span class="chip flat">paridad EUR/USD ≈ 1,15</span>
+      <p class="detalle">Dólar global a la espera del IPC de EE.UU. de esta semana.</p>
+      <div class="lectura">Un dato de inflación alto en EE.UU. endurecería a la Fed y presionaría nuevamente al peso; el evento externo clave de la semana.</div>
+      <div class="simple">El euro vale poco más de $1.000. Esta semana el dato de inflación de EE.UU. puede mover todas las monedas, incluido nuestro peso.</div>
+    </div>
+
+  </div>
+
+  <h2 class="seccion">Variaciones relevantes <small>movimiento reciente vs. referencia</small></h2>
+  <div class="barras">
+    <div class="fila-barra">
+      <div class="lbl">Cobre LME <small>día</small></div>
+      <div class="pista"><div class="barra up" style="width:8%"></div></div>
+      <div class="num up">+0,40%</div>
+    </div>
+    <div class="fila-barra">
+      <div class="lbl">Dólar observado <small>2 sesiones previas (5–8 jun)</small></div>
+      <div class="pista"><div class="barra up" style="width:38%"></div></div>
+      <div class="num down">+$28,35</div>
+    </div>
+    <div class="fila-barra">
+      <div class="lbl">Dólar intradía <small>hoy 9-jun</small></div>
+      <div class="pista"><div class="barra down" style="width:10%"></div></div>
+      <div class="num up">−$6,50</div>
+    </div>
+    <div class="fila-barra">
+      <div class="lbl">IPC mensual <small>mayo (esperado 0,3–0,5%)</small></div>
+      <div class="pista"><div class="barra up" style="width:5%"></div></div>
+      <div class="num up">+0,20%</div>
+    </div>
+    <div class="fila-barra">
+      <div class="lbl">Inflación 12 meses <small>abr → may</small></div>
+      <div class="pista"><div class="barra down" style="width:6%"></div></div>
+      <div class="num up">−0,1 pp</div>
+    </div>
+    <div class="fila-barra">
+      <div class="lbl">Imacec <small>abril, a/a</small></div>
+      <div class="pista"><div class="barra down" style="width:22%"></div></div>
+      <div class="num down">−1,2%</div>
+    </div>
+  </div>
+
+  <h2 class="seccion">Qué mirar hoy y esta semana <small>agenda para la asesoría</small></h2>
+  <div class="agenda">
+    <div class="item"><b>IPC de EE.UU.</b>Dato clave de la semana: define expectativas de la Fed y la dirección del dólar global (y del peso).</div>
+    <div class="item"><b>Medio Oriente</b>Cualquier reescalada Irán–Israel presiona petróleo y tipo de cambio; monitorear traspaso a combustibles locales (MEPCO).</div>
+    <div class="item"><b>Expectativas de TPM</b>Tras el IPC débil, seguir encuestas y curva swap: el mercado reprecia recortes del BCCh para el segundo semestre.</div>
+    <div class="item"><b>Marco fiscal 2026–2030</b>Decreto de política fiscal con límite prudente de deuda bruta en 45% del PIB: insumo directo para la discusión de endeudamiento soberano en Hacienda.</div>
+  </div>
+
+</main>
+
+<footer>
+  Fuentes: Banco Central de Chile (dólar observado, UF, UTM, euro, TPM), INE (IPC mayo 2026, Imacec, desempleo), Cochilco/LME (cobre), prensa financiera del 8–9 de junio de 2026 (DF, La Tercera–Pulso, Cooperativa).<br>
+  Notas: dólar observado corresponde al promedio del día hábil anterior; valores intradía referenciales (BEC). Cifras de actividad y empleo con rezago de publicación habitual. Documento de trabajo interno — no constituye recomendación de inversión.
+</footer>
+
+</body>
+</html>
